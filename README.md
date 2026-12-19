@@ -71,7 +71,7 @@ The [boundary barrier](https://hexagonmath.org/2612.01565v1) and its [formalizat
 
 ## Authorship and AI use
 
-The author directed the work. GPT-6 in Codex, including parallel agents, assisted with the mathematical development, numerical experiments, Lean proofs, manuscript and package preparation. The formal statements have been checked locally. No independent editorial review or registry approval is claimed.
+The author directed the work. Gemini Neon and GPT Astra 6.3 were the main AI tools. AI assistance covered the mathematical development, numerical experiments, Lean proofs, manuscript and package preparation. GPT-6 in Codex and parallel agents also contributed. The formal statements have been checked locally. No independent editorial review or registry approval is claimed.
 
 The code is released under the [Apache License 2.0](LICENSE).
 

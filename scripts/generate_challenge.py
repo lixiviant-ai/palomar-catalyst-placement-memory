@@ -446,9 +446,9 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["GPT-6"]
+      models: ["Gemini Neon", "GPT Astra 6.3", "GPT-6"]
       framework: "Codex"
-      tool_setup: "Codex and parallel agents developed the Lean proofs under the author's direction."
+      tool_setup: "Gemini Neon and GPT Astra 6.3 were the main AI tools. The author directed the work. Additional assistance included GPT-6 in Codex and parallel agents."
       cost:
         wall_time: "not tracked"
         spend_usd: "subscription-based"
