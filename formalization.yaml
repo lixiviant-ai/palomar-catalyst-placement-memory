@@ -1,0 +1,280 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Sharp mixing thresholds for catalyst placement memory in reaction–diffusion systems"
+  description: >-
+    In the two-substrate cycle studied in Mislan’s work on global attraction
+    and uniform relaxation, when does the substrate contrast at activation
+    forget where the catalyst started? We measure the first spatial harmonic
+    relative to free diffusion. On a connected vessel with the stated Neumann
+    heat properties, we characterize convergence to the uniform-seed reference
+    as activation time T tends to infinity, uniformly over admissible placements
+    and positive contrasts up to a fixed bound. Let x be the slower substrate
+    diffusion rate, ν the catalyst growth rate and k the catalyst diffusion
+    rate, which may vary with T. The necessary and sufficient condition is that
+    kT tends to infinity if x < ν, kT − W(T) tends to infinity if x = ν, and
+    kT − (x − ν)T tends to infinity if x > ν. Here W(T) exp(W(T)) = T.
+    With diverging total mixing, the return term in the slow-mixing regime
+    depends on the squared seed projection. We quantify the transition,
+    cross-mode response on a square, and the difference between relative and
+    absolute signals. Each fixed trial still converges to equilibrium under
+    the analytic heat assumptions. We construct interval and rectangle models
+    and derive solution families from spatial kernel estimates. General
+    smooth domains require classical heat theory. The limiting calibration
+    is proved analytically. Finite simulations supply numerical evidence.
+  authors: ["Michael Mislan"]
+  responsible_maintainers: ["Michael Mislan"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.AP", "math.DS", "q-bio.MN"]
+  msc2020: ["35K57", "35B40", "92C45"]
+sources:
+  - title: "Sharp mixing thresholds for catalyst placement memory in reaction–diffusion systems"
+    authors: ["Michael Mislan"]
+    type: paper
+    relationship: formalizes
+    location: "December 2026 manuscript, Sections 2 through 10 and Appendix A"
+  - title: "Global attraction and uniform relaxation in complex-balanced reaction–diffusion systems"
+    authors: ["Michael Mislan"]
+    type: paper
+    relationship: background
+    location: "Hexagon 2612.04137v1, PALOMAR-2026-12-19-000263 version 1"
+  - title: "A boundary barrier for conservative complex-balanced reaction–diffusion systems"
+    authors: ["Michael Mislan"]
+    type: paper
+    relationship: background
+    location: "Hexagon 2612.01565v1, PALOMAR-2026-12-15-000032 version 1"
+related_formalizations:
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000263&version=1"
+    relationship: other
+    note: "The uniform relaxation result gives context for long-time attraction. Its declarations are not imported."
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000032&version=1"
+    relationship: other
+    note: "The earlier boundary barrier supplies context. Its declarations are not imported."
+status:
+  scope: >-
+    The comparison covers the reference, backward evolution, positive return,
+    clock, initial slope, bounds, signed mean, expansion, sharp criterion,
+    finite offsets, interval layers, tied modes, square example, physical
+    conversion, absolute asymptotics, error intervals, midpoint quadrature,
+    spatial kernel estimates, first crossing times, fixed-seed attraction,
+    appendix formulas and rigorous decimal enclosures for the limiting
+    readings. It proves existence and uniqueness under explicit
+    heat hypotheses and constructs interval and rectangle instances.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: "Codex"
+      tool_setup: "Codex and parallel agents developed the Lean proofs under the author's direction."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+  spend_usd: "subscription-based"
+  notes: "AI assistance included proof development, manuscript editing and verification scripts."
+fidelity:
+  divergences: >-
+    The Lean statements quantify over sequences and solutions on a compact
+    probability space with the heat properties specified in Heat.
+    The abstract existence result assumes a heat derivative bound and
+    generator compatibility. The spatial kernel theorem derives both. The Neumann heat
+    kernel on general smooth domains remains an analytic input. Finite
+    products beyond rectangles and the shifts in the contrast at first passage are proved in
+    the supporting library. The enclosures for the two limiting readings
+    are proved from the differential equations. Checks on finite simulations
+    use archived values as inputs and do not certify solver accuracy.
+review:
+  status: "self-assessed"
+  notes: "The analytic assumptions are explicit. No independent review is claimed."
+alignment:
+  namespace: "CatalystPlacement"
+  statements:
+    - source: "Paper, Section 3"
+      lean: "CatalystPlacement.uniform_reference"
+      module: "Solution"
+      status: "proved"
+      note: "For ν > 0 and d ≥ 0 the uniform reference exists and is unique. The pair tends to (1,0) in the remote past and evolves with the logistic catalyst history and excess damping d."
+    - source: "Paper, Section 6"
+      lean: "CatalystPlacement.backward_exists"
+      module: "Solution"
+      status: "proved"
+      note: "The backward observation row exists for every nonnegative damping difference."
+    - source: "Paper, Section 6"
+      lean: "CatalystPlacement.positive_return"
+      module: "Solution"
+      status: "proved"
+      note: "For ν > 0, damping difference d ≥ 0, a backward row and catalyst rate k below x, the return coefficient is strictly positive and continuous in k."
+    - source: "Paper, Section 8"
+      lean: "CatalystPlacement.clock_exists"
+      module: "Solution"
+      status: "proved"
+      note: "The clock correction exists. For positive observation times it solves the defining equation of the positive Lambert W function."
+    - source: "Paper, Theorem 2"
+      lean: "CatalystPlacement.uniform_expansion"
+      module: "Solution"
+      status: "proved"
+      note: "If kT tends to infinity, the error tends uniformly to zero for x < ν or k > x − ν/2. In the remaining regime the leading correction is the squared seed overlap times the kernel and the return scale. The remainder divided by one plus that scale tends uniformly to zero."
+    - source: "Paper, Theorem 1"
+      lean: "CatalystPlacement.sharp_boundary"
+      module: "Solution"
+      status: "proved"
+      note: "On a connected vessel, for the supplied heat flow and solution family, the largest error tends to zero exactly when accumulated catalyst mixing diverges after subtracting the correction. That correction is zero for x below ν, W(T) at equality and (x−ν)T above ν."
+    - source: "Paper, Section 2"
+      lean: "CatalystPlacement.initial_rate"
+      module: "Solution"
+      status: "proved"
+      note: "The initial rate of change of mean A is minus the contrast times the initial catalyst mass times the signed overlap. This includes discontinuous seeds."
+    - source: "Paper, Theorem 1"
+      lean: "CatalystPlacement.fixed_contrast"
+      module: "Solution"
+      status: "proved"
+      note: "On a connected vessel, forgetting uniformly over placements at even one fixed admissible positive contrast forces the same threshold."
+    - source: "Paper, Theorem 2"
+      lean: "CatalystPlacement.signed_mean"
+      module: "Solution"
+      status: "proved"
+      note: "For x ≥ ν, k ≤ x − ν/2, diverging kT and return scale eventually bounded away from zero, the normalized mean approaches a negative multiple of the signed seed projection. The convergence holds for moving placements and contrasts."
+    - source: "Paper, Section 4"
+      lean: "CatalystPlacement.concentration_bounds"
+      module: "Solution"
+      status: "proved"
+      note: "At every positive time in a trial the catalyst lies between zero and one. Both substrate concentrations are nonnegative and bounded by their common initial upper estimate plus elapsed time."
+    - source: "Paper, Section 9"
+      lean: "CatalystPlacement.fixed_diffusion"
+      module: "Solution"
+      status: "proved"
+      note: "On a connected vessel with fixed diffusivities and a common positive clock rate, the uniform error tends to zero exactly when the first eigenvalue times the difference between the substrate and catalyst diffusivities is strictly below catalyst growth."
+    - source: "Paper, Appendix A"
+      lean: "CatalystPlacement.equal_rates"
+      module: "Solution"
+      status: "proved"
+      note: "When substrate rates coincide and growth is one, the return integral at k = x − 1 has the displayed closed form."
+    - source: "Paper, Section 9"
+      lean: "CatalystPlacement.absolute_decay"
+      module: "Solution"
+      status: "proved"
+      note: "For a fixed catalyst rate below x − ν and convergent seed projection, the unscaled measured coefficient tends to zero, even if the initial contrast varies."
+    - source: "Paper, Section 4"
+      lean: "CatalystPlacement.solution_exists"
+      module: "Solution"
+      status: "proved"
+      note: "For an analytic heat flow whose positive-time operator derivative is bounded by K divided by time, the reaction equations admit a solution through any finite activation time. The initial profile is integrable, nonnegative, of unit mass and subject to the seed cap. The generator must agree with the heat derivative on its domain."
+    - source: "Paper, Section 4"
+      lean: "CatalystPlacement.solution_unique"
+      module: "Solution"
+      status: "proved"
+      note: "With fixed heat, time, rates, profile and contrast, any two solutions agree at every time in the closed observation interval."
+    - source: "Paper, Section 4"
+      lean: "CatalystPlacement.admissible_trials"
+      module: "Solution"
+      status: "proved"
+      note: "For each sequence of positive observation times tending to infinity and every sequence of positive catalyst rates, the analytic heat assumptions give solutions for all admissible inputs."
+    - source: "Paper, Section 4"
+      lean: "CatalystPlacement.interval_model"
+      module: "Solution"
+      status: "proved"
+      note: "On the unit interval with normalized Lebesgue measure, first cosine and contrast cap at most 1/√2, a reflecting heat flow acts on mode n with decay rate n squared. This construction supplies solutions for every permitted schedule, including the largest allowed contrast."
+    - source: "Paper, Section 8.1"
+      lean: "CatalystPlacement.rectangle_model"
+      module: "Solution"
+      status: "proved"
+      note: "For an axis rate ratio r ≥ 1 and contrast cap at most 1/√2, the product cosine modes decay at rates n² + rm². The reflecting rectangle supports all admissible schedules."
+    - source: "Paper, Section 8"
+      lean: "CatalystPlacement.critical_error_result"
+      module: "Solution"
+      status: "proved"
+      note: "At x = ν a finite offset from W(T) gives a nonzero limiting worst error proportional to the square of the peak amplitude."
+    - source: "Paper, Section 8"
+      lean: "CatalystPlacement.supercritical_error_result"
+      module: "Solution"
+      status: "proved"
+      note: "For x > ν a finite offset from the linear threshold gives a worst error proportional to the exponential of the negative offset."
+    - source: "Paper, Section 8.1"
+      lean: "CatalystPlacement.tied_result"
+      module: "Solution"
+      status: "proved"
+      note: "For x ≥ ν and kT tending to infinity, the return onto any first mode is given by the product of the two seed projections times the kernel and scale, up to an error small relative to one plus the scale, uniformly for k ≤ x − ν/2."
+    - source: "Paper, Section 8.1"
+      lean: "CatalystPlacement.tied_off_diagonal"
+      module: "Solution"
+      status: "proved"
+      note: "For x ≥ ν, diverging kT and k eventually at most x − ν/2, orthogonal first modes have zero direct signal. The leading response uses the seed projections onto both modes."
+    - source: "Paper, Section 9"
+      lean: "CatalystPlacement.interval_threshold"
+      module: "Solution"
+      status: "proved"
+      note: "When A > C and γ and L are positive, the fixed-diffusion inequality on an interval holds exactly for L > π√((A − C)/γ)."
+    - source: "Paper, Section 9"
+      lean: "CatalystPlacement.no_length_restriction"
+      module: "Solution"
+      status: "proved"
+      note: "With positive growth and catalyst diffusion at least as fast as the substrate, every nonnegative eigenvalue satisfies the strict inequality."
+    - source: "Paper, Section 9"
+      lean: "CatalystPlacement.uncertainty_test"
+      module: "Solution"
+      status: "proved"
+      note: "If a common interval bounds the signed margin, a negative upper endpoint ensures strict negativity throughout the parameter set. A nonnegative lower endpoint rules it out throughout. Apply this test to μ(A − C) − γ under the fixed-diffusion hypotheses."
+    - source: "Paper, Section 9"
+      lean: "CatalystPlacement.error_bars"
+      module: "Solution"
+      status: "proved"
+      note: "Two closed intervals of equal radius are disjoint exactly when their centers differ by more than twice that radius."
+    - source: "Paper, Section 8.1"
+      lean: "CatalystPlacement.interval_layers"
+      module: "Solution"
+      status: "proved"
+      note: "For unit-mass profiles bounded between zero and 1/ε on the unit interval, 0 < ε ≤ 1, the endpoint layers attain the positive and negative extremes of the cosine projection. Both extremes are zero at ε = 1."
+    - source: "Paper, Section 8.1"
+      lean: "CatalystPlacement.square_reading"
+      module: "Solution"
+      status: "proved"
+      note: "On the unit square take 0 < δ ≤ 1/√2, x ≥ ν, kT tending to infinity, k eventually at most x − ν/2 and equal bias 0 < a < 1/(2√2) on both axes. The vertical reading from horizontal input has a cross-mode term. Its leading term is the positive kernel times the squared bias and return scale, with error small relative to one plus that scale."
+    - source: "Paper, Section 9.1"
+      lean: "CatalystPlacement.midpoint_rule"
+      module: "Solution"
+      status: "proved"
+      note: "A midpoint grid with 3N+1 points integrates the product of three retained cosines and a test cosine exactly."
+    - source: "Paper, Appendix A"
+      lean: "CatalystPlacement.unequal_reference"
+      module: "Solution"
+      status: "proved"
+      note: "For ν > 0, d > 0 and (1 − ρ)² = dρ, the value of the uniform reference is given by the Gauss hypergeometric function."
+    - source: "Paper, Appendix A"
+      lean: "CatalystPlacement.equal_reference_value"
+      module: "Solution"
+      status: "proved"
+      note: "For positive growth and equal substrate diffusion rates the uniform reference at activation has an elementary expression."
+    - source: "Paper, Appendix A"
+      lean: "CatalystPlacement.equal_return"
+      module: "Solution"
+      status: "proved"
+      note: "At equal substrate rates and the linear threshold the return coefficient has a closed form for every positive growth rate. A positive catalyst rate at this threshold requires x > ν. At x = ν the formula evaluates the kernel at k = 0."
+    - source: "Paper, Section 10"
+      lean: "CatalystPlacement.equilibrium_limit"
+      module: "Solution"
+      status: "proved"
+      note: "Under the analytic heat assumptions, each fixed trial extends to all positive times. For each index held fixed, all three physical concentrations converge uniformly in space to one. The time needed may depend on the seed."
+    - source: "Paper, Section 8.2"
+      lean: "CatalystPlacement.first_crossings"
+      module: "Solution"
+      status: "proved"
+      note: "Under the analytic heat assumptions, when kT tends to infinity the first crossing of a fixed fraction 0 < θ < 1 by either the minimum or the average eventually exists and has the stated logarithmic shift. The catalyst converges uniformly in space to that fraction at the crossing."
+    - source: "Paper, Section 9"
+      lean: "CatalystPlacement.physical_asymptotic"
+      module: "Solution"
+      status: "proved"
+      note: "At fixed k below x − ν and nonzero limiting overlap, the absolute coefficient has the stated asymptotic equivalent while the normalized excess diverges."
+    - source: "Paper, Section 4"
+      lean: "CatalystPlacement.spatial_kernel"
+      module: "Solution"
+      status: "proved"
+      note: "On a compact metric vessel, a spatially continuous, positive, symmetric, mass-preserving kernel with the composition law, local Gaussian estimate, volume bounds and spectral normalization gives a heat flow, a time derivative estimate and solutions for every permitted schedule. No time derivative is assumed."
+    - source: "Paper, Sections 9.1 and 10"
+      lean: "CatalystPlacement.calibration"
+      module: "Solution"
+      status: "proved"
+      note: "For growth one and substrate rates two and four, the return coefficient at catalyst rate one and the uniform reference have the stated decimal enclosures. Adding one eighth of the coefficient gives the limiting biased reading at zero shift for overlap one half. These bounds use the differential equations alone."
